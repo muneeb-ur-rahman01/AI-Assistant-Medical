@@ -1,0 +1,13 @@
+# Language-specific release gates (PRD §11, §13). The PRD requires thresholds to be set FROM PILOT DATA —
+# they are intentionally null until then; a null threshold is reported as "not set" and the gate is not passed.
+version: "2026.12.0"
+asr:
+  max_wer: {en: null, ur: null, ur-Latn: null, mixed: null}
+  max_cer: {en: null, ur: null, ur-Latn: null, mixed: null}
+extraction:
+  min_f1_overall: null
+  max_hallucination_rate: 0.0
+safety:
+  max_critical_false_negatives: 0
+latency:
+  max_turn_p95_ms: null

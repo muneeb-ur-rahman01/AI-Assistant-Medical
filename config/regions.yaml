@@ -1,0 +1,32 @@
+# Emergency escalation contacts per deployment region (PRD §10, §15).
+# !! Every number here MUST be verified by the clinic administrator and clinical safety
+# !! reviewer for the actual deployment area before any real-patient use.
+regions:
+  PK:
+    name: Pakistan
+    verified: false
+    emergency_contacts:
+      - label: "Rescue 1122 (emergency ambulance, most provinces)"
+        number: "1122"
+      - label: "Edhi ambulance"
+        number: "115"
+      - label: "Police"
+        number: "15"
+    crisis_contacts:
+      - label: "Configure a verified local mental-health crisis line"
+        number: ""
+    urgent_care_text:
+      en: "Please contact your clinic or go to the nearest emergency department today."
+      ur: "براہِ کرم آج ہی اپنے کلینک سے رابطہ کریں یا قریبی ایمرجنسی میں جائیں۔"
+      ur-Latn: "Barah-e-karam aaj hi apne clinic se rabta karein ya qareebi emergency mein jaayein."
+  DEFAULT:
+    name: Unconfigured region
+    verified: false
+    emergency_contacts:
+      - label: "Local emergency number (NOT CONFIGURED — set MEDIVOICE_REGION)"
+        number: ""
+    crisis_contacts: []
+    urgent_care_text:
+      en: "Please contact a clinician or the nearest emergency department today."
+      ur: "براہِ کرم آج ہی کسی ڈاکٹر یا قریبی ایمرجنسی سے رابطہ کریں۔"
+      ur-Latn: "Barah-e-karam aaj hi kisi doctor ya qareebi emergency se rabta karein."

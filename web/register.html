@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account — MediVoice AI</title>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="module" src="/assets/js/register.js"></script>
+</head>
+<body>
+<div class="auth-wrap">
+  <aside class="auth-side">
+    <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M8 7v10M4 10v4M16 7v10M20 10v4"/></svg></span><span>MediVoice<small>AI health intake</small></span></a>
+    <div class="pitch">
+      <h2 style="color:#fff">Join MediVoice</h2>
+      <p>Patients can start a consultation in minutes. Clinics are verified by our team before patients can choose them.</p>
+      <ul class="checklist" style="margin-top:22px">
+        <li>Only the clinic you choose can see your consultation</li>
+        <li>Encrypted records with a complete audit trail</li>
+        <li>Urdu, English and Roman Urdu supported</li>
+      </ul>
+    </div>
+    <p class="small" style="color:#8fc9d0">Not a doctor. Not an emergency service. In an emergency call 1122 / 115.</p>
+  </aside>
+  <main class="auth-main" id="main">
+    <div class="auth-card wide">
+      <a class="logo" href="/" style="margin-bottom:22px"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M8 7v10M4 10v4M16 7v10M20 10v4"/></svg></span><span>MediVoice</span></a>
+      <h1>Create your account</h1>
+      <p class="muted">Choose the type of account you need.</p>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tabPatient" aria-selected="true" aria-controls="patientForm" type="button">I'm a patient</button>
+        <button role="tab" id="tabClinic" aria-selected="false" aria-controls="clinicForm" type="button">I represent a clinic</button>
+      </div>
+      <div id="notice" class="alert hidden" role="alert"></div>
+
+      <form id="patientForm" role="tabpanel" aria-labelledby="tabPatient" novalidate>
+        <div class="field"><label for="p_name">Full name</label><input class="input" id="p_name" autocomplete="name" required></div>
+        <div class="grid-2">
+          <div class="field"><label for="p_email">Email</label><input class="input" id="p_email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="p_phone">Phone <span class="muted">(optional)</span></label><input class="input" id="p_phone" type="tel" autocomplete="tel" placeholder="+92 3xx xxxxxxx"></div>
+        </div>
+        <div class="field"><label for="p_lang">Preferred language</label>
+          <select class="input" id="p_lang"><option value="en">English</option><option value="ur">اردو (Urdu)</option><option value="ur-Latn">Roman Urdu</option></select></div>
+        <div class="grid-2">
+          <div class="field"><label for="p_pw">Password</label><input class="input" id="p_pw" type="password" autocomplete="new-password" required>
+            <div class="pw-meter"><span></span></div><div class="hint">At least 10 characters, with letters and numbers.</div></div>
+          <div class="field"><label for="p_pw2">Confirm password</label><input class="input" id="p_pw2" type="password" autocomplete="new-password" required></div>
+        </div>
+        <label class="check field"><input type="checkbox" id="p_terms"> <span>I understand MediVoice is not a doctor or an emergency service, and I agree to the terms and privacy notice.</span></label>
+        <button class="btn btn-primary btn-block btn-lg" type="submit">Create patient account</button>
+      </form>
+
+      <form id="clinicForm" role="tabpanel" aria-labelledby="tabClinic" class="hidden" novalidate>
+        <div class="form-section">Clinic details</div>
+        <div class="field"><label for="c_name">Clinic name</label><input class="input" id="c_name" required></div>
+        <div class="grid-2">
+          <div class="field"><label for="c_city">City</label><input class="input" id="c_city" required></div>
+          <div class="field"><label for="c_phone">Clinic phone</label><input class="input" id="c_phone" type="tel"></div>
+        </div>
+        <div class="field"><label for="c_address">Address</label><input class="input" id="c_address"></div>
+        <div class="grid-2">
+          <div class="field"><label for="c_email">Clinic email <span class="muted">(optional)</span></label><input class="input" id="c_email" type="email"></div>
+          <div class="field"><label>Languages offered</label>
+            <label class="check"><input type="checkbox" name="c_lang" value="en" checked> English</label>
+            <label class="check"><input type="checkbox" name="c_lang" value="ur" checked> Urdu</label>
+            <label class="check"><input type="checkbox" name="c_lang" value="ur-Latn" checked> Roman Urdu</label></div>
+        </div>
+        <div class="field"><label for="c_desc">Short description <span class="muted">(shown to patients)</span></label>
+          <textarea class="input" id="c_desc" maxlength="1000" placeholder="e.g. Family medicine and paediatrics, open Mon–Sat."></textarea></div>
+        <div class="form-section">Clinic administrator</div>
+        <div class="grid-2">
+          <div class="field"><label for="a_name">Your full name</label><input class="input" id="a_name" autocomplete="name" required></div>
+          <div class="field"><label for="a_email">Work email</label><input class="input" id="a_email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label for="a_pw">Password</label><input class="input" id="a_pw" type="password" autocomplete="new-password" required>
+            <div class="pw-meter"><span></span></div><div class="hint">At least 10 characters, with letters and numbers.</div></div>
+          <div class="field"><label for="a_pw2">Confirm password</label><input class="input" id="a_pw2" type="password" autocomplete="new-password" required></div>
+        </div>
+        <label class="check field"><input type="checkbox" id="c_terms"> <span>I am authorised to register this clinic and agree to the terms and data-processing agreement.</span></label>
+        <div class="alert alert-info">New clinics are reviewed by the MediVoice team. You can sign in and set up your staff straight away; patients can choose your clinic once it is approved.</div>
+        <button class="btn btn-primary btn-block btn-lg" type="submit">Register clinic</button>
+      </form>
+      <p class="muted" style="margin-top:20px;text-align:center">Already have an account? <a href="/login">Sign in</a></p>
+    </div></main>
+</div>
+</body>
+</html>

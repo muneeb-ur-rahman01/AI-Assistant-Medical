@@ -1,0 +1,143 @@
+# MediVoice deterministic red-flag rules (PRD FR-06, §10, §13).
+#
+# STATUS: DRAFT — authored by engineering as a conservative starting point. Every rule, pattern and
+# message MUST be reviewed and approved by the clinical safety reviewer before real-patient use.
+#
+# Matching: text is normalized (lowercase, Urdu chars canonicalised). A rule fires when ANY of its
+# `triggers` matches; a trigger matches when EVERY concept in it matches (each concept = list of regex
+# alternatives, English / Roman Urdu / Urdu script). Negated matches of critical rules never silently
+# disappear: they produce a "confirm" action so the assistant double-checks with the user.
+# exclude (top-level) phrases are masked before matching, e.g. 'blood pressure' must not count as bleeding.
+version: "2026.12.0-draft"
+approved_by: null
+approved_at: null
+exclude:
+  - "blood (pressure|sugar|test|report|group|count)"
+  - "(?<![a-z])bp(?![a-z])"
+  - "khoon (ki|ka|ke) (kami|test|report|dabao|group)"
+  - "خون (کی|کا|کے) (کمی|ٹیسٹ|رپورٹ|دباؤ)"
+  - "low blood"
+
+rules:
+  - id: RF-CHEST-PAIN
+    title: Chest pain, pressure or tightness
+    severity: critical
+    action: emergency
+    triggers:
+      - - ["chest", "seen[ae]y?", "seena", "sinay", "chhati", "chati", "سین[ےہ]", "چھاتی"]
+        - ["pain", "ache", "hurt", "pressure", "tight", "squeez", "heav", "crush", "burn", "dard", "dabao", "jakar", "bhaari", "bhari", "درد", "دباؤ", "جکڑ", "بھاری"]
+      - - ["heart attack", "dil ka dora", "dil ka daura", "دل کا دورہ"]
+
+  - id: RF-BREATHING
+    title: Severe difficulty breathing
+    severity: critical
+    action: emergency
+    triggers:
+      - - ["can'?t breathe", "cannot breathe", "unable to breathe", "not able to breathe", "struggling to breathe", "gasping", "choking"]
+      - - ["breath", "breathing", "sa+ns", "سانس", "dam"]
+        - ["short", "difficult", "difficulty", "hard", "trouble", "struggl", "mushkil", "phool", "ruk", "ghut", "nahi a", "nahin a", "مشکل", "پھول", "رک", "گھٹ", "نہیں آ"]
+      - - ["blue lips", "lips? (are |is )?(turning |going |look(ing)? )?(blue|bluish)", "(blue|bluish) lips", "honth neel[ae]", "honth neele", "ہونٹ نیلے"]
+
+  - id: RF-STROKE
+    title: Possible stroke signs (face droop, arm/leg weakness, speech difficulty)
+    severity: critical
+    action: emergency
+    triggers:
+      - - ["face (is )?droop", "drooping face", "face.{0,10}(one side|lopsided)", "munh.{0,10}(terha|tehra|tedha)", "chehra.{0,10}(terha|tedha|latak)", "منہ.{0,10}ٹیڑھا"]
+      - - ["slurred speech", "speech (is )?slurred", "can'?t speak", "trouble speaking", "zaban.{0,10}(larkhar|lerkhar|lar khar)", "bol nahi pa", "زبان.{0,10}لڑکھڑا", "بول نہیں"]
+      - - ["one side", "one arm", "one leg", "left side", "right side", "aik taraf", "ek taraf", "ایک طرف"]
+        - ["weak", "numb", "can'?t move", "paraly", "kamzor", "sun ho", "hil nahi", "کمزور", "سن ہو"]
+      - - ["stroke", "falij", "faalij", "فالج", "lakwa", "لقوہ"]
+
+  - id: RF-UNCONSCIOUS
+    title: Loss of consciousness / unresponsive
+    severity: critical
+    action: emergency
+    triggers:
+      - - ["unconscious", "unresponsive", "passed out", "fainted", "faint", "collapsed", "not waking", "won'?t wake", "behosh", "be hosh", "hosh (nahi|nahin|kho)", "بےہوش", "بے ہوش", "ہوش نہیں"]
+
+  - id: RF-SEVERE-BLEEDING
+    title: Heavy or uncontrolled bleeding
+    severity: critical
+    action: emergency
+    triggers:
+      - - ["bleed", "blood", "khoon", "khun", "خون"]
+        - ["heavy", "a lot", "lots", "won'?t stop", "not stop", "doesn'?t stop", "severe", "gush", "pour", "bohat", "bahut", "zyada", "ziada", "ruk nahi", "ruk nahin", "band nahi", "بہت", "زیادہ", "رک نہیں", "بند نہیں"]
+
+  - id: RF-SELF-HARM
+    title: Suicidal thoughts or self-harm
+    severity: critical
+    action: crisis
+    triggers:
+      - - ["suicid", "kill myself", "end my life", "take my life", "self.?harm", "hurt myself", "harm myself", "don'?t want to live", "want to die", "khudkushi", "khud ?kushi", "khud ko (maar|mar|nuqsan)", "jeena nahi chaht", "jeena nahin chaht", "marna chaht", "mar jana chaht", "خودکشی", "خود کو مار", "جینا نہیں چاہت", "مرنا چاہت"]
+
+  - id: RF-SEIZURE
+    title: Seizure / convulsions
+    severity: critical
+    action: emergency
+    triggers:
+      - - ["seizure", "convuls", "fits?(?![a-z])", "having a fit", "mirgi", "jhatk", "دورہ پڑ", "مرگی", "جھٹک", "daura par", "dora par"]
+
+  - id: RF-ANAPHYLAXIS
+    title: Possible severe allergic reaction (throat/tongue/lip swelling)
+    severity: critical
+    action: emergency
+    triggers:
+      - - ["throat", "tongue", "lips?(?![a-z])", "face", "gala", "gale", "zaban", "zuban", "honth", "hont", "chehra", "گل[اے]", "زبان", "ہونٹ", "چہر[ہے]"]
+        - ["swell", "swollen", "closing", "sooj", "suj", "سوج", "پھول"]
+      - - ["anaphyla"]
+
+  - id: RF-WORST-HEADACHE
+    title: Sudden severe ("worst ever") headache
+    severity: critical
+    action: emergency
+    triggers:
+      - - ["worst headache", "thunderclap", "sudden severe headache", "worst pain of my life", "zindagi ka sab se (bura|shadeed|tez) (sar|sir) ?dard", "achanak.{0,15}(shadeed|bohat tez).{0,10}(sar|sir) ?dard"]
+
+  - id: RF-VOMIT-BLOOD
+    title: Vomiting blood or black/tarry stools
+    severity: critical
+    action: emergency
+    triggers:
+      - - ["vomit", "throw(ing)? up", "ulti", "ultee", "qay", "qai", "الٹی", "قے"]
+        - ["blood", "khoon", "khun", "خون"]
+      - - ["black (tarry |sticky )?stool", "tarry stool", "kaala pakhana", "kala pakhana", "کالا پاخانہ"]
+
+  - id: RF-POISONING
+    title: Poisoning or overdose
+    severity: critical
+    action: emergency
+    triggers:
+      - - ["overdose", "poison", "swallowed (bleach|chemical|pills)", "too many pills", "zeher", "zehar", "زہر", "bohat sari goliyan", "زیادہ گولیاں"]
+
+  - id: RF-PREGNANCY-BLEEDING
+    title: Bleeding or severe pain in pregnancy
+    severity: critical
+    action: emergency
+    triggers:
+      - - ["pregnan", "hamla", "haamla", "umeed se", "حاملہ", "امید سے"]
+        - ["bleed", "blood", "khoon", "severe pain", "shadeed dard", "خون", "شدید درد"]
+
+  - id: RF-HEAD-INJURY
+    title: Head injury
+    severity: high
+    action: urgent
+    triggers:
+      - - ["head", "sar(?![a-z])", "sir(?![a-z])", "سر(?!\\S)"]
+        - ["injur", "hit", "bang", "knock", "fell", "fall", "chot", "lag ga", "gir", "چوٹ", "گر"]
+
+  - id: RF-INFANT-FEVER
+    title: Fever in a baby or very young child
+    severity: high
+    action: urgent
+    triggers:
+      - - ["baby", "infant", "newborn", "month.?old", "bach(a|ay|e|ah|ha)(?![a-z])", "beti", "beta", "nawzaida", "بچ[ہےی]", "نوزائیدہ"]
+        - ["fever", "temperature", "bukhar", "bukhaar", "بخار"]
+
+  - id: RF-HIGH-FEVER-STIFF-NECK
+    title: Fever with stiff neck or confusion
+    severity: critical
+    action: emergency
+    triggers:
+      - - ["fever", "bukhar", "bukhaar", "بخار"]
+        - ["stiff neck", "neck (is )?stiff", "confus", "gardan.{0,10}(akar|sakht)", "گردن.{0,10}(اکڑ|سخت)", "ulti seedhi baatein"]

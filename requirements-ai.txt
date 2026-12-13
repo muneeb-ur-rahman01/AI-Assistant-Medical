@@ -1,0 +1,24 @@
+# Optional AI / infrastructure adapters (PRD §7). Install what your hardware supports.
+# Each adapter is detected at runtime; when missing, MediVoice falls back to a safe local implementation.
+
+# ASR + Silero VAD (faster-whisper bundles a Silero VAD model, used via vad_filter=True)
+faster-whisper>=1.1
+
+# Live voice transport (WebRTC). The HTTPS clip upload remains the fallback.
+aiortc>=1.9
+
+# Conversation orchestration (LangGraph state machine)
+langgraph>=0.2
+
+# RAG: Qdrant vector DB + BGE-M3 embeddings
+qdrant-client>=1.12
+FlagEmbedding>=1.3
+
+# Ephemeral session state
+redis>=5.0
+
+# PostgreSQL driver
+psycopg[binary]>=3.2
+
+# S3-compatible encrypted audio storage
+boto3>=1.35

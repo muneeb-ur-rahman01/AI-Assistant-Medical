@@ -1,0 +1,53 @@
+# Local/staging stack (PRD §7): FastAPI app + PostgreSQL + Redis + Qdrant + MinIO (S3-compatible).
+# Optional: point LLM_BASE_URL at a vLLM server, e.g. `vllm serve Qwen/Qwen2.5-7B-Instruct` (GPU host).
+services:
+  app:
+    build: .
+    ports: ["8000:8000"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://medivoice:medivoice@postgres:5432/medivoice
+      REDIS_URL: redis://redis:6379/0
+      QDRANT_URL: http://qdrant:6333
+      AUDIO_STORE: s3
+      S3_BUCKET: medivoice-audio
+      S3_ENDPOINT_URL: http://minio:9000
+      AWS_ACCESS_KEY_ID: medivoice
+      AWS_SECRET_ACCESS_KEY: medivoice-dev-secret
+    depends_on: [postgres, redis, qdrant, minio]
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: medivoice
+      POSTGRES_PASSWORD: medivoice
+      POSTGRES_DB: medivoice
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+  redis:
+    image: redis:7
+    command: ["redis-server", "--save", "", "--appendonly", "no"]  # ephemeral session state only
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    volumes: [qdrant:/qdrant/storage]
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: medivoice
+      MINIO_ROOT_PASSWORD: medivoice-dev-secret
+    volumes: [minio:/data]
+
+  minio-init:
+    image: minio/mc:latest
+    depends_on: [minio]
+    entrypoint: >
+      sh -c "sleep 3 && mc alias set local http://minio:9000 medivoice medivoice-dev-secret &&
+             mc mb --ignore-existing local/medivoice-audio"
+
+volumes:
+  pgdata:
+  qdrant:
+  minio:

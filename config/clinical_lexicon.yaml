@@ -1,0 +1,116 @@
+# Clinical lexicon for deterministic extraction (English / Roman Urdu / Urdu script).
+# Canonical names are what clinicians see; patterns are lowercase regexes over normalized text.
+# Requires clinical + linguistic review; extend with pilot data (PRD §11 extraction quality).
+version: "2026.12.0"
+
+symptoms:
+  fever: ["fever", "feverish", "temperature", "bukh?aa?r", "بخار"]
+  cough: ["cough", "khaa?nsi", "khansee", "کھانسی"]
+  headache: ["headache", "head ?ache", "head (hurts|pain)", "sa?i?r ?(mein |me )?dard", "سر (میں )?درد"]
+  sore throat: ["sore throat", "throat (pain|hurts|is sore)", "gal[ae] (mein |me )?(dard|kharab|kharash)", "gala kharab", "گلے (میں )?(درد|خراش)", "گلا خراب"]
+  abdominal pain: ["stomach ?(ache|pain)", "abdominal pain", "tummy (ache|pain)", "belly (ache|pain)", "pa?e?i?t (mein |me )?dard", "پیٹ (میں )?درد"]
+  vomiting: ["vomit", "throwing up", "ult[ie]", "qay", "الٹی", "قے"]
+  nausea: ["nause", "matli", "ji matla", "متلی"]
+  diarrhoea: ["diarrh", "loose (motion|stool)s?", "dast(?![a-z])", "اسہال", "دست"]
+  dizziness: ["dizz", "light.?headed", "chakk?ar", "چکر"]
+  fatigue: ["tired", "fatigue", "weakness", "exhaust", "thakan", "thakaw", "kamzori", "تھکاوٹ", "تھکن", "کمزوری"]
+  body aches: ["body ?(ache|pain)s?", "aching all over", "(jism|badan) (mein |me )?dard", "(جسم|بدن) (میں )?درد"]
+  runny or blocked nose: ["runny nose", "blocked nose", "stuffy nose", "cold(?![a-z])", "nazla", "zukaa?m", "نزلہ", "زکام"]
+  rash or itching: ["rash", "itch", "daa?ne", "kharish", "دانے", "خارش"]
+  back pain: ["back ?pain", "back (hurts|ache)", "kamar (mein |me )?dard", "کمر (میں )?درد"]
+  joint pain: ["joint pain", "jor(on|o)? (mein |me )?dard", "جوڑوں (میں )?درد"]
+  painful urination: ["burning (urin|when i pee|while urinat)", "pain(ful)? (when|while) urinat", "pesh?aa?b (mein |me )?jalan", "پیشاب (میں )?جلن"]
+  chest pain: ["chest (pain|ache|tightness|pressure)", "pain in (my )?chest", "seen[ae]y? (mein |me )?dard", "سینے (میں )?درد"]
+  shortness of breath: ["short(ness)? of breath", "breathless", "difficulty breathing", "saa?ns (phool|ka phool|lene mein)", "سانس (پھول|لینے میں)"]
+  ear pain: ["ear ?(ache|pain)", "kaan (mein |me )?dard", "کان (میں )?درد"]
+  toothache: ["tooth ?ache", "daa?nt (mein |me )?dard", "دانت (میں )?درد"]
+  loss of appetite: ["loss of appetite", "not hungry", "bhook (nahi|nahin|kam)", "بھوک (نہیں|کم)"]
+  sleep problems: ["can'?t sleep", "insomnia", "neend (nahi|nahin|kam)", "نیند (نہیں|کم)"]
+
+history:
+  diabetes: ["diabet", "sugar(?! free)", "shugar", "شوگر", "ذیابیطس"]
+  hypertension: ["hypertension", "high (blood pressure|bp)", "blood pressure", "(?<![a-z])bp(?![a-z])", "بلڈ ?پریشر", "فشار خون"]
+  asthma: ["asthma", "dama(?![a-z])", "دمہ"]
+  heart disease: ["heart (disease|problem|condition)", "heart attack (before|in the past)", "dil (ki|ka) (bimari|masla|marz)", "دل (کی|کا) (بیماری|مسئلہ|مرض)"]
+  kidney disease: ["kidney (disease|problem)", "gurd[ey] (ki|ka) (bimari|masla)", "گردے (کی|کا) (بیماری|مسئلہ)"]
+  thyroid disease: ["thyroid", "تھائیرائیڈ"]
+  tuberculosis: ["tuberculosis", "(?<![a-z])tb(?![a-z])", "ٹی بی"]
+  hepatitis: ["hepatitis", "yarqaa?n", "یرقان", "ہیپاٹائٹس"]
+  pregnancy: ["pregnan", "haa?mla", "umeed se", "حاملہ", "امید سے"]
+  epilepsy: ["epilep", "mirgi", "مرگی"]
+  cancer: ["cancer", "kainsar", "کینسر"]
+
+medications:
+  - "paracetamol"
+  - "acetaminophen"
+  - "panadol"
+  - "calpol"
+  - "ibuprofen"
+  - "brufen"
+  - "aspirin"
+  - "disprin"
+  - "metformin"
+  - "glucophage"
+  - "insulin"
+  - "amlodipine"
+  - "norvasc"
+  - "losartan"
+  - "omeprazole"
+  - "risek"
+  - "amoxicillin"
+  - "augmentin"
+  - "azithromycin"
+  - "ciprofloxacin"
+  - "metronidazole"
+  - "flagyl"
+  - "cetirizine"
+  - "loratadine"
+  - "salbutamol"
+  - "ventolin"
+  - "inhaler"
+  - "atorvastatin"
+  - "levothyroxine"
+  - "thyroxine"
+  - "prednisolone"
+  - "diclofenac"
+  - "mefenamic acid"
+  - "ponstan"
+  - "antibiotic"
+
+# Patient-facing display names used when reflecting details back in Urdu / Roman Urdu.
+# Stored values (and everything clinicians see) stay as the canonical English names above.
+display:
+  fever: {ur: "بخار", ur-Latn: "bukhar"}
+  cough: {ur: "کھانسی", ur-Latn: "khansi"}
+  headache: {ur: "سر درد", ur-Latn: "sar dard"}
+  sore throat: {ur: "گلے میں خراش", ur-Latn: "gale mein kharash"}
+  abdominal pain: {ur: "پیٹ میں درد", ur-Latn: "pait mein dard"}
+  vomiting: {ur: "الٹی", ur-Latn: "ulti"}
+  nausea: {ur: "متلی", ur-Latn: "matli"}
+  diarrhoea: {ur: "دست", ur-Latn: "dast"}
+  dizziness: {ur: "چکر", ur-Latn: "chakkar"}
+  fatigue: {ur: "تھکاوٹ / کمزوری", ur-Latn: "thakan / kamzori"}
+  body aches: {ur: "جسم میں درد", ur-Latn: "jism mein dard"}
+  runny or blocked nose: {ur: "نزلہ / زکام", ur-Latn: "nazla / zukam"}
+  rash or itching: {ur: "دانے / خارش", ur-Latn: "daane / kharish"}
+  back pain: {ur: "کمر درد", ur-Latn: "kamar dard"}
+  joint pain: {ur: "جوڑوں کا درد", ur-Latn: "joron ka dard"}
+  painful urination: {ur: "پیشاب میں جلن", ur-Latn: "peshab mein jalan"}
+  chest pain: {ur: "سینے میں درد", ur-Latn: "seene mein dard"}
+  shortness of breath: {ur: "سانس پھولنا", ur-Latn: "saans phoolna"}
+  ear pain: {ur: "کان میں درد", ur-Latn: "kaan mein dard"}
+  toothache: {ur: "دانت میں درد", ur-Latn: "daant mein dard"}
+  loss of appetite: {ur: "بھوک کم لگنا", ur-Latn: "bhook kam lagna"}
+  sleep problems: {ur: "نیند کی کمی", ur-Latn: "neend ki kami"}
+  diabetes: {ur: "شوگر (ذیابیطس)", ur-Latn: "sugar (diabetes)"}
+  hypertension: {ur: "بلڈ پریشر", ur-Latn: "blood pressure"}
+  asthma: {ur: "دمہ", ur-Latn: "dama"}
+  heart disease: {ur: "دل کی بیماری", ur-Latn: "dil ki bimari"}
+  kidney disease: {ur: "گردے کی بیماری", ur-Latn: "gurde ki bimari"}
+  thyroid disease: {ur: "تھائیرائیڈ", ur-Latn: "thyroid"}
+  tuberculosis: {ur: "ٹی بی", ur-Latn: "TB"}
+  hepatitis: {ur: "یرقان / ہیپاٹائٹس", ur-Latn: "yarqan / hepatitis"}
+  pregnancy: {ur: "حمل", ur-Latn: "hamal"}
+  epilepsy: {ur: "مرگی", ur-Latn: "mirgi"}
+  cancer: {ur: "کینسر", ur-Latn: "cancer"}
+  none reported: {ur: "کوئی نہیں", ur-Latn: "koi nahi"}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — MediVoice AI</title>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="module" src="/assets/js/login.js"></script>
+</head>
+<body>
+<div class="auth-wrap">
+  <aside class="auth-side">
+    <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M8 7v10M4 10v4M16 7v10M20 10v4"/></svg></span><span>MediVoice<small>AI health intake</small></span></a>
+    <div class="pitch">
+      <h2 style="color:#fff">Welcome back</h2>
+      <p>Sign in to continue your consultations, review records or manage your clinic.</p>
+      <ul class="checklist" style="margin-top:22px">
+        <li>Only the clinic you choose can see your consultation</li>
+        <li>Encrypted records with a complete audit trail</li>
+        <li>Urdu, English and Roman Urdu supported</li>
+      </ul>
+    </div>
+    <p class="small" style="color:#8fc9d0">Not a doctor. Not an emergency service. In an emergency call 1122 / 115.</p>
+  </aside>
+  <main class="auth-main" id="main">
+    <div class="auth-card">
+      <a class="logo" href="/" style="margin-bottom:22px"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M8 7v10M4 10v4M16 7v10M20 10v4"/></svg></span><span>MediVoice</span></a>
+      <h1>Sign in</h1>
+      <p class="muted">Use the email and password for your MediVoice account.</p>
+      <div id="notice" class="alert hidden" role="alert"></div>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required></div>
+        <button class="btn btn-primary btn-block btn-lg" type="submit" id="submitBtn">Sign in</button>
+      </form>
+      <p class="muted" style="margin-top:20px;text-align:center">New to MediVoice? <a href="/register">Create an account</a></p>
+    </div></main>
+</div>
+</body>
+</html>

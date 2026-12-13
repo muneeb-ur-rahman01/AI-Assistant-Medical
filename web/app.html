@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — MediVoice AI</title>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="module" src="/assets/js/app/main.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+    <a class="logo" href="/app"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M8 7v10M4 10v4M16 7v10M20 10v4"/></svg></span><span>MediVoice<small id="roleLabel">Dashboard</small></span></a>
+    <div class="side-clinic hidden" id="sideClinic"></div>
+    <nav class="side-nav" id="sideNav"></nav>
+    <div class="side-foot">Not a doctor · Not an emergency service<br>Emergency: 1122 / 115</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="btn btn-ghost menu-toggle" id="sideToggle" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div><h1 id="pageTitle">Loading…</h1><div class="crumbs" id="crumbs"></div></div>
+      <div class="spacer"></div>
+      <button class="user-chip" id="userChip" aria-haspopup="menu" aria-expanded="false">
+        <span class="avatar" id="avatar">…</span><span class="who"><strong id="userName"></strong><span id="userRole"></span></span>
+      </button>
+      <div class="menu hidden" id="userMenu" role="menu">
+        <a href="#/account" role="menuitem">Account &amp; security</a>
+        <a href="/" role="menuitem">Public website</a>
+        <button type="button" id="signOutBtn" role="menuitem">Sign out</button>
+      </div>
+    </header>
+    <main class="content" id="view" tabindex="-1"><div class="loading">Loading your dashboard…</div></main>
+  </div>
+</div>
+</body>
+</html>

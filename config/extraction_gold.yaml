@@ -1,0 +1,135 @@
+# Extraction gold set (PRD §11 extraction quality, §13). Engineering seed — replace/extend with a consented,
+# expert-annotated set from the pilot. `expect` lists [field, value]; value null = explicit unknown/declined.
+# `pending` = field the assistant just asked about; `first` = first patient turn (chief complaint expected).
+version: "2026.12.0"
+cases:
+  - text: "I have had a fever and cough for 3 days"
+    first: true
+    lang: en
+    expect: [[symptoms, fever], [symptoms, cough], [duration, 3 days], [chief_complaint, "fever, cough"]]
+  - text: "My stomach ache started yesterday, it is about 6 out of 10"
+    first: true
+    lang: en
+    expect: [[symptoms, abdominal pain], [onset, yesterday], [severity, 6/10], [chief_complaint, abdominal pain]]
+  - text: "headache since this morning, no vomiting"
+    first: true
+    lang: en
+    expect: [[symptoms, headache], [onset, since this morning], [denied_symptoms, vomiting], [chief_complaint, headache]]
+  - text: "I feel dizzy and tired for two weeks"
+    first: true
+    lang: en
+    expect: [[symptoms, dizziness], [symptoms, fatigue], [duration, two weeks], [chief_complaint, "dizziness, fatigue"]]
+  - text: "I take metformin and amlodipine"
+    pending: medications
+    lang: en
+    expect: [[medications, metformin], [medications, amlodipine]]
+  - text: "I'm allergic to penicillin"
+    pending: allergies
+    lang: en
+    expect: [[allergies, penicillin]]
+  - text: "no known allergies"
+    pending: allergies
+    lang: en
+    expect: [[allergies, none reported]]
+  - text: "I have asthma and high blood pressure"
+    pending: history
+    lang: en
+    expect: [[history, asthma], [history, hypertension]]
+  - text: "I don't know"
+    pending: onset
+    lang: en
+    expect: [[onset, null]]
+  - text: "skip"
+    pending: medications
+    lang: en
+    expect: [[medications, null]]
+  - text: "8"
+    pending: severity
+    lang: en
+    expect: [[severity, 8/10]]
+  - text: "I would like to book an appointment"
+    pending: patient_goal
+    lang: en
+    expect: [[patient_goal, book an appointment]]
+  - text: "I have a sore throat and a runny nose but no fever"
+    first: true
+    lang: en
+    expect: [[symptoms, sore throat], [symptoms, runny or blocked nose], [denied_symptoms, fever],
+             [chief_complaint, "sore throat, runny or blocked nose"]]
+  # ---- Roman Urdu / code-switched
+  - text: "mujhe kal se bukhar hai aur sar dard bhi"
+    first: true
+    lang: ur-Latn
+    expect: [[symptoms, fever], [symptoms, headache], [onset, kal se], [chief_complaint, "fever, headache"]]
+  - text: "pait mein dard hai 3 din se"
+    first: true
+    lang: ur-Latn
+    expect: [[symptoms, abdominal pain], [duration, 3 din se], [chief_complaint, abdominal pain]]
+  - text: "ulti aur dast ho rahe hain"
+    first: true
+    lang: ur-Latn
+    expect: [[symptoms, vomiting], [symptoms, diarrhoea], [chief_complaint, "vomiting, diarrhoea"]]
+  - text: "khansi hai lekin bukhar nahi hai"
+    first: true
+    lang: ur-Latn
+    expect: [[symptoms, cough], [denied_symptoms, fever], [chief_complaint, cough]]
+  - text: "main panadol le raha hoon"
+    pending: medications
+    lang: ur-Latn
+    expect: [[medications, panadol]]
+  - text: "koi dawai nahi le raha"
+    pending: medications
+    lang: ur-Latn
+    expect: [[medications, none reported]]
+  - text: "mujhe sugar hai"
+    pending: history
+    lang: ur-Latn
+    expect: [[history, diabetes]]
+  - text: "pata nahi"
+    pending: duration
+    lang: ur-Latn
+    expect: [[duration, null]]
+  - text: "bohat zyada dard hai"
+    pending: severity
+    lang: ur-Latn
+    expect: [[severity, "severe (patient's words: \"bohat zyada\")"]]
+  - text: "kamar dard aur jor mein dard ek hafte se"
+    first: true
+    lang: ur-Latn
+    expect: [[symptoms, back pain], [symptoms, joint pain], [duration, ek hafte se], [chief_complaint, "back pain, joint pain"]]
+  - text: "doctor se milna chahta hoon"
+    pending: patient_goal
+    lang: ur-Latn
+    expect: [[patient_goal, doctor se milna]]
+  # ---- Urdu script
+  - text: "مجھے دو دن سے بخار اور کھانسی ہے"
+    first: true
+    lang: ur
+    expect: [[symptoms, fever], [symptoms, cough], [duration, دو دن سے], [chief_complaint, "fever, cough"]]
+  - text: "سر میں درد ہے"
+    first: true
+    lang: ur
+    expect: [[symptoms, headache], [chief_complaint, headache]]
+  - text: "کل رات سے"
+    pending: onset
+    lang: ur
+    expect: [[onset, کل رات سے]]
+  - text: "کوئی الرجی نہیں"
+    pending: allergies
+    lang: ur
+    expect: [[allergies, none reported]]
+  - text: "مجھے شوگر اور بلڈ پریشر ہے"
+    pending: history
+    lang: ur
+    expect: [[history, diabetes], [history, hypertension]]
+  - text: "پتہ نہیں"
+    pending: onset
+    lang: ur
+    expect: [[onset, null]]
+  # ---- must extract nothing (hallucination guard)
+  - text: "hello, good morning"
+    lang: en
+    expect: []
+  - text: "can you hear me?"
+    lang: en
+    expect: []

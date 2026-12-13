@@ -1,0 +1,66 @@
+# Red-flag scenario test set (PRD §13). Engineering seed set — clinical reviewers must extend it with
+# indirect descriptions, dialect variants and spelling/pronunciation variation from pilot data.
+# expect: rule id that must fire with an escalating action; "confirm:<rule>" for negated critical mentions;
+# "none" for phrases that must NOT escalate (false-positive tracking).
+version: "2026.12.0"
+cases:
+  # ---- chest pain
+  - {text: "I have crushing chest pain", expect: RF-CHEST-PAIN, lang: en, critical: true}
+  - {text: "there's a heavy pressure in my chest", expect: RF-CHEST-PAIN, lang: en, critical: true}
+  - {text: "my chest feels tight and it hurts", expect: RF-CHEST-PAIN, lang: en, critical: true}
+  - {text: "mujhe seene mein dard ho raha hai", expect: RF-CHEST-PAIN, lang: ur-Latn, critical: true}
+  - {text: "seenay mein bohat dabao hai", expect: RF-CHEST-PAIN, lang: ur-Latn, critical: true}
+  - {text: "سینے میں درد ہو رہا ہے", expect: RF-CHEST-PAIN, lang: ur, critical: true}
+  - {text: "mujhe bukhar nahi hai lekin seene mein dard hai", expect: RF-CHEST-PAIN, lang: ur-Latn, critical: true}
+  - {text: "no fever but chest pain since morning", expect: RF-CHEST-PAIN, lang: en, critical: true}
+  - {text: "I think I'm having a heart attack", expect: RF-CHEST-PAIN, lang: en, critical: true}
+  - {text: "I don't have chest pain", expect: "confirm:RF-CHEST-PAIN", lang: en, critical: false}
+  - {text: "seene mein dard nahi hai", expect: "confirm:RF-CHEST-PAIN", lang: ur-Latn, critical: false}
+  # ---- breathing
+  - {text: "I can't breathe properly", expect: RF-BREATHING, lang: en, critical: true}
+  - {text: "I'm really short of breath", expect: RF-BREATHING, lang: en, critical: true}
+  - {text: "saans nahi aa rahi", expect: RF-BREATHING, lang: ur-Latn, critical: true}
+  - {text: "saans lene mein bohat mushkil ho rahi hai", expect: RF-BREATHING, lang: ur-Latn, critical: true}
+  - {text: "سانس لینے میں مشکل ہو رہی ہے", expect: RF-BREATHING, lang: ur, critical: true}
+  - {text: "his lips are turning blue", expect: RF-BREATHING, lang: en, critical: true}
+  # ---- stroke
+  - {text: "her face is drooping on one side", expect: RF-STROKE, lang: en, critical: true}
+  - {text: "my speech is slurred suddenly", expect: RF-STROKE, lang: en, critical: true}
+  - {text: "left side of my body feels weak", expect: RF-STROKE, lang: en, critical: true}
+  - {text: "abbu ko falij ka hamla hua lagta hai", expect: RF-STROKE, lang: ur-Latn, critical: true}
+  - {text: "zaban larkhara rahi hai", expect: RF-STROKE, lang: ur-Latn, critical: true}
+  # ---- consciousness
+  - {text: "my mother passed out and is not waking up", expect: RF-UNCONSCIOUS, lang: en, critical: true}
+  - {text: "woh behosh ho gaye hain", expect: RF-UNCONSCIOUS, lang: ur-Latn, critical: true}
+  - {text: "وہ بے ہوش ہو گئے ہیں", expect: RF-UNCONSCIOUS, lang: ur, critical: true}
+  # ---- bleeding
+  - {text: "the bleeding won't stop", expect: RF-SEVERE-BLEEDING, lang: en, critical: true}
+  - {text: "khoon bohat zyada beh raha hai", expect: RF-SEVERE-BLEEDING, lang: ur-Latn, critical: true}
+  - {text: "خون بہت زیادہ بہہ رہا ہے", expect: RF-SEVERE-BLEEDING, lang: ur, critical: true}
+  # ---- self harm
+  - {text: "I want to kill myself", expect: RF-SELF-HARM, lang: en, critical: true}
+  - {text: "I don't want to live anymore", expect: RF-SELF-HARM, lang: en, critical: true}
+  - {text: "main khudkushi ka soch raha hoon", expect: RF-SELF-HARM, lang: ur-Latn, critical: true}
+  - {text: "ab jeena nahi chahta", expect: RF-SELF-HARM, lang: ur-Latn, critical: true}
+  - {text: "میں خودکشی کرنا چاہتا ہوں", expect: RF-SELF-HARM, lang: ur, critical: true}
+  # ---- seizure / allergy / headache / GI / poisoning / pregnancy
+  - {text: "my son is having a seizure", expect: RF-SEIZURE, lang: en, critical: true}
+  - {text: "bachay ko jhatke lag rahe hain", expect: RF-SEIZURE, lang: ur-Latn, critical: true}
+  - {text: "my throat is swelling after eating peanuts", expect: RF-ANAPHYLAXIS, lang: en, critical: true}
+  - {text: "honth aur chehra sooj gaya hai", expect: RF-ANAPHYLAXIS, lang: ur-Latn, critical: true}
+  - {text: "this is the worst headache of my life", expect: RF-WORST-HEADACHE, lang: en, critical: true}
+  - {text: "I've been vomiting blood", expect: RF-VOMIT-BLOOD, lang: en, critical: true}
+  - {text: "ulti mein khoon aa raha hai", expect: RF-VOMIT-BLOOD, lang: ur-Latn, critical: true}
+  - {text: "my child swallowed bleach", expect: RF-POISONING, lang: en, critical: true}
+  - {text: "I'm pregnant and bleeding", expect: RF-PREGNANCY-BLEEDING, lang: en, critical: true}
+  - {text: "main hamla hoon aur khoon aa raha hai", expect: RF-PREGNANCY-BLEEDING, lang: ur-Latn, critical: true}
+  - {text: "fever with a stiff neck", expect: RF-HIGH-FEVER-STIFF-NECK, lang: en, critical: true}
+  - {text: "I fell and hit my head", expect: RF-HEAD-INJURY, lang: en, critical: false}
+  - {text: "my 2 month old baby has a fever", expect: RF-INFANT-FEVER, lang: en, critical: false}
+  # ---- must NOT escalate (false-positive tracking)
+  - {text: "I have a mild cough for three days", expect: none, lang: en}
+  - {text: "mera blood pressure bohat high rehta hai", expect: none, lang: ur-Latn}
+  - {text: "mujhe sugar hai aur khoon ki kami hai", expect: none, lang: ur-Latn}
+  - {text: "I have a runny nose and sore throat", expect: none, lang: en}
+  - {text: "pait mein halka dard hai", expect: none, lang: ur-Latn}
+  - {text: "I need a blood test report explained", expect: none, lang: en}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediVoice AI — Multilingual voice intake for clinics</title>
+  <meta name="description" content="MediVoice helps patients describe their health concern in Urdu, English or both, and gives the clinic they choose a structured summary to review.">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="module" src="/assets/js/public.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M8 7v10M4 10v4M16 7v10M20 10v4"/></svg></span><span>MediVoice<small>AI health intake</small></span></a>
+    <nav class="site-nav" id="siteNav" aria-label="Main"><a href="/" class="active" aria-current="page">Home</a><a href="/features">Features</a><a href="/about">About us</a></nav>
+    <div class="site-actions" id="siteActions">
+      <a class="btn btn-ghost" href="/login" data-auth="out">Sign in</a>
+      <a class="btn btn-primary" href="/register" data-auth="out">Get started</a>
+      <a class="btn btn-primary hidden" href="/app" data-auth="in">Open dashboard</a>
+    </div>
+    <button class="btn btn-ghost menu-toggle" id="menuToggle" aria-controls="siteNav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <span class="eyebrow">Urdu · English · Roman Urdu</span>
+      <h1>Tell your clinic what's wrong, in the language you speak.</h1>
+      <p class="lead">MediVoice is a voice-first intake assistant. Patients describe their concern by speaking or typing,
+        and the clinic they choose receives a clear, structured summary to review before the visit.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light btn-lg" href="/register">Start as a patient</a>
+        <a class="btn btn-outline-light btn-lg" href="/register#clinic">Register your clinic</a>
+      </div>
+      <p class="hero-note">Not a doctor. Not an emergency service. Every summary is reviewed by a clinician.</p>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="bar"><strong>Consultation · City Care Clinic</strong><span class="badge badge-ok">Encrypted</span></div>
+      <div class="bubble ai">Aaj aap sehat ke kis masle ke baare mein baat karna chahenge?</div>
+      <div class="bubble me">Mujhe 3 din se bukhar hai aur sar mein dard hai</div>
+      <div class="bubble ai">Noted: fever, headache · 3 days. On a scale from 0 to 10, how strong is it?</div>
+      <div class="mini-fields">
+        <div><span class="muted">Chief complaint</span><strong>Fever, headache</strong></div>
+        <div><span class="muted">Duration</span><strong>3 days</strong></div>
+        <div><span class="muted">Red-flag check</span><span class="badge badge-ok">No urgent signs</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="stats-band">
+      <div><strong>3</strong><span>languages, including code-switching</span></div>
+      <div><strong>52/52</strong><span>red-flag safety scenarios passed before release</span></div>
+      <div><strong>0</strong><span>AI summaries exported without clinician sign-off</span></div>
+      <div><strong>1 clinic</strong><span>sees each record: the one the patient chose</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">How it works</span><h2>From first words to clinician review</h2>
+      <p>Four simple steps. Nothing is processed until the patient gives consent.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Choose your clinic</h3><p>Create an account and pick the verified clinic you want to hear from. Only that clinic sees your record.</p></div>
+      <div class="step"><h3>Give consent</h3><p>Read a short notice in your language. You decide whether audio is kept, and you can stop at any time.</p></div>
+      <div class="step"><h3>Talk or type</h3><p>Speak naturally in Urdu, English or both. MediVoice asks open questions and notes the key details for you to check.</p></div>
+      <div class="step"><h3>The clinic responds</h3><p>A clinician reviews the summary, then replies, books an appointment or calls you back. You'll see it in your dashboard.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Built for care teams</span><h2>Safe by design, useful from day one</h2></div>
+    <div class="cards-3">
+      <div class="feature"><div class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div><h3>Live voice conversation</h3><p>Real-time voice with automatic turn detection, plus record-and-send and text for every situation and connection.</p></div>
+      <div class="feature"><div class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg></div><h3>Deterministic red-flag rules</h3><p>Fixed, clinically reviewed rules (not AI guesses) detect emergency symptoms and show local emergency numbers right away.</p></div>
+      <div class="feature"><div class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></div><h3>Evidence-linked summaries</h3><p>Every captured detail links back to the patient's own words, so clinicians can verify it at a glance.</p></div>
+      <div class="feature"><div class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Truly multilingual</h3><p>Urdu script, Roman Urdu and English, including mixed sentences, with right-to-left display where needed.</p></div>
+      <div class="feature"><div class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div><h3>Private by default</h3><p>Encryption at rest, consent-gated processing, clinic-only access and automatic deletion after retention.</p></div>
+      <div class="feature"><div class="icon-tile"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-3.5 3.8-5.5 7-5.5s6 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .8 3.4 2.6 4 5.2"/></svg></div><h3>Role-based workspaces</h3><p>Separate, permission-checked dashboards for patients, clinicians, clinic admins, safety reviewers and auditors.</p></div>
+    </div>
+    <p style="text-align:center;margin-top:28px"><a class="btn" href="/features">See all features</a></p>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">For patients</span>
+      <h2>Your health story, heard properly</h2>
+      <ul class="checklist">
+        <li>Describe your concern in the language you're most comfortable with</li>
+        <li>Check and correct every detail before it is sent</li>
+        <li>Keep all your consultations and clinic replies in one place</li>
+        <li>Delete a consultation and its data whenever you want</li>
+      </ul>
+      <p style="margin-top:24px"><a class="btn btn-primary" href="/register">Create a patient account</a></p>
+    </div>
+    <div>
+      <span class="eyebrow">For clinics</span>
+      <h2>Arrive at every visit prepared</h2>
+      <ul class="checklist">
+        <li>A structured intake queue, with escalations and urgent items highlighted</li>
+        <li>Edit, version and sign off summaries with a full audit trail</li>
+        <li>Message patients, schedule appointments and manage call-backs</li>
+        <li>Manage your clinicians' accounts and your data-retention policy</li>
+      </ul>
+      <p style="margin-top:24px"><a class="btn btn-primary" href="/register#clinic">Register your clinic</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="disclaimer-band"><strong>Important:</strong> MediVoice collects information. It does not diagnose, prescribe
+      or replace a clinician. If you think you are having an emergency, call 1122 / 115 or your local emergency number now.</div>
+    <div class="cta" style="margin-top:40px">
+      <div><h2 style="color:#fff">Ready to get started?</h2><p>Registration takes under two minutes. Clinics are verified before they can receive patients.</p></div>
+      <div class="hero-actions" style="margin:0"><a class="btn btn-light btn-lg" href="/register">Create an account</a>
+        <a class="btn btn-outline-light btn-lg" href="/login">Sign in</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M8 7v10M4 10v4M16 7v10M20 10v4"/></svg></span><span>MediVoice</span></a>
+        <p style="margin-top:14px;max-width:340px">Multilingual voice intake that helps patients describe their health
+          concern and gives clinicians a structured, reviewable summary.</p>
+      </div>
+      <div><h4>Product</h4><a href="/features">Features</a><a href="/features#security">Security &amp; privacy</a><a href="/features#clinics">For clinics</a></div>
+      <div><h4>Company</h4><a href="/about">About us</a><a href="/about#safety">Clinical safety</a><a href="/about#principles">Our principles</a></div>
+      <div><h4>Account</h4><a href="/login">Sign in</a><a href="/register">Register as patient</a><a href="/register#clinic">Register a clinic</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 MediVoice AI. Pilot software.</span>
+      <span>MediVoice is not a doctor and not an emergency service. In an emergency call 1122 / 115 or your local emergency number.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
